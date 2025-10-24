@@ -45,14 +45,13 @@
             }
             th, td{
                 padding: 12px;
-                text-align: left;
-                border-bottom: 1px solid #ddd;
+                text-align: center;
+                border: 1px solid #333;
             }
             th{
                 background-color: #f8f9fa;
                 font-weight: bold;
                 color: #333;
-                width: 30%;
             }
             td{
                 color: #666;
@@ -79,10 +78,55 @@
         <div class="container">
             <h1>Data Registrasi User</h1>
             
-            <?php if (isset($_POST['submit'])): ?>
-                <div class="success-message">
-                    Registrasi Berhasil!
-                </div>
+            <?php if (isset($_POST['submit'])): 
+                $nama_depan = htmlspecialchars($_POST['nama_depan']);
+                $nama_belakang = htmlspecialchars($_POST['nama_belakang']);
+                $asal_kota = htmlspecialchars($_POST['asal_kota']);
+                $umur = (int)$_POST['umur'];
+                
+                if ($umur < 10): ?>
+                    <div style="text-align: center; color: #dc3545; padding: 20px;">
+                        <h3>Error: Umur minimal 10 tahun</h3>
+                    </div>
+                <?php else: ?>
+                    <div class="success-message">
+                        Registrasi Berhasil!
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nomor</th>
+                                <th>Nama Lengkap</th>
+                                <th>Umur</th>
+                                <th>Asal Kota</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            $nomor = 2;
+                            $count = 0;
+                            
+                            while ($nomor <= $umur) {
+                                if ($nomor == 4 || $nomor == 8) {
+                                    $nomor += 2;
+                                    continue;
+                                }
+                                
+                                echo "<tr>";
+                                echo "<td>$nomor</td>";
+                                echo "<td>$nama_depan $nama_belakang</td>";
+                                echo "<td>$umur</td>";
+                                echo "<td>$asal_kota</td>";
+                                echo "</tr>";
+                                
+                                $nomor += 2;
+                                $count++;
+                            }
+                            ?>
+                        </tbody>
+                    </table>
+                <?php endif; ?>
                 
                 <div class="back-button">
                     <a href="index.html">Kembali ke Form Registrasi</a>
